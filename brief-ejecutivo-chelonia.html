@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brief Ejecutivo — Grupo Chelonia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            /* ── PALETA MÁRMOL / NATURAL-INDUSTRIAL ── */
+            --marble:      #faf9f6;
+            --ivory:       #f5f3ee;
+            --parchment:   #ece8df;
+            --limestone:   #d9d4c8;
+            --cement:      #b5afa4;
+            --shadow:      #7a7469;
+            --charcoal:    #2e2b28;
+            --onyx:        #1a1815;
+
+            --gold-pale:   #fdf4dc;
+            --gold-light:  #f0d080;
+            --gold:        #c8962a;
+            --gold-mid:    #a87820;
+            --gold-deep:   #7a5510;
+
+            --sage-pale:   #eef3e6;
+            --sage:        #6fa030;
+            --sage-deep:   #4a7018;
+
+            --terra-pale:  #faeee8;
+            --terra:       #c0603a;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Outfit', system-ui, sans-serif;
+            background: var(--marble);
+            color: var(--charcoal);
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        /* ── Marble grain texture ── */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background-image:
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+            pointer-events: none; z-index: 0;
+        }
+
+        /* ══════════════════════════════
+           HERO HEADER
+        ══════════════════════════════ */
+        .hero {
+            position: relative;
+            background: linear-gradient(160deg, var(--ivory) 0%, var(--marble) 60%);
+            padding: 80px 40px 72px;
+            text-align: center;
+            border-bottom: 1px solid var(--limestone);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Subtle radial light */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 700px; height: 700px;
+            background: radial-gradient(circle, rgba(200,150,42,0.06) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        /* Gold accent line at top */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 6px 18px;
+            border: 1px solid var(--gold);
+            border-radius: 100px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold-mid);
+            margin-bottom: 28px;
+            background: var(--gold-pale);
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(3rem, 7vw, 5.5rem);
+            font-weight: 300;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--onyx);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: var(--shadow);
+            font-weight: 300;
+            margin-bottom: 36px;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item { text-align: center; }
+
+        .meta-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .meta-lab {
+            font-size: 0.72rem;
+            color: var(--cement);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-top: 4px;
+        }
+
+        /* ══════════════════════════════
+           NAV
+        ══════════════════════════════ */
+        .nav {
+            position: sticky;
+            top: 0; z-index: 100;
+            background: rgba(250,249,246,0.94);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--limestone);
+            padding: 0 40px;
+            overflow-x: auto;
+        }
+
+        .nav-inner {
+            display: flex;
+            gap: 0;
+            white-space: nowrap;
+        }
+
+        .nav-btn {
+            padding: 16px 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--shadow);
+            background: none;
+            border: none;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.25s;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .nav-btn:hover {
+            color: var(--gold-mid);
+            border-bottom-color: var(--gold);
+        }
+
+        /* ══════════════════════════════
+           LAYOUT
+        ══════════════════════════════ */
+        .wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 40px 100px;
+            position: relative; z-index: 1;
+        }
+
+        /* ══════════════════════════════
+           SECTIONS
+        ══════════════════════════════ */
+        .section { margin-bottom: 56px; }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--limestone);
+        }
+
+        .section-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.75rem;
+            color: var(--gold);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--onyx);
+            letter-spacing: -0.01em;
+        }
+
+        /* ══════════════════════════════
+           CARDS
+        ══════════════════════════════ */
+        .card {
+            background: #fff;
+            border: 1px solid var(--parchment);
+            border-radius: 14px;
+            padding: 28px 32px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--gold-light);
+            box-shadow: 0 4px 20px rgba(200,150,42,0.1);
+        }
+
+        .card-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-mid);
+            margin-bottom: 8px;
+        }
+
+        .card-value {
+            font-size: 0.95rem;
+            color: var(--charcoal);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .card-value strong {
+            color: var(--onyx);
+            font-weight: 600;
+        }
+
+        /* Grid layouts */
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+        .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+        /* ══════════════════════════════
+           SPECIAL COMPONENTS
+        ══════════════════════════════ */
+
+        /* Quote block */
+        .quote-card {
+            background: #fff;
+            border: 1px solid var(--parchment);
+            border-left: 3px solid var(--gold);
+            border-radius: 0 14px 14px 0;
+            padding: 24px 28px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--charcoal);
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .quote-author {
+            font-size: 0.8rem;
+            color: var(--gold-mid);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+        }
+
+        /* Slogan box */
+        .slogan-box {
+            background: linear-gradient(135deg, var(--ivory), var(--parchment));
+            border: 1px solid var(--gold-light);
+            border-radius: 16px;
+            padding: 48px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slogan-box::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 0%, rgba(200,150,42,0.05), transparent 60%);
+        }
+
+        .slogan-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 600;
+            color: var(--onyx);
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .slogan-note {
+            font-size: 0.75rem;
+            color: var(--gold-mid);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-top: 14px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Tag pills */
+        .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .tag {
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.78rem;
+            font-weight: 500;
+        }
+
+        .tag-gold   { background: var(--gold-pale); color: var(--gold-mid); border: 1px solid var(--gold-light); }
+        .tag-green  { background: var(--sage-pale); color: var(--sage-deep); border: 1px solid #c8e4a8; }
+        .tag-stone  { background: var(--ivory); color: var(--shadow); border: 1px solid var(--limestone); }
+
+        /* Services grid */
+        .service-item {
+            background: #fff;
+            border: 1px solid var(--parchment);
+            border-radius: 12px;
+            padding: 22px 24px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+        }
+
+        .service-item:hover {
+            border-color: var(--gold-light);
+            box-shadow: 0 6px 20px rgba(200,150,42,0.1);
+            transform: translateY(-2px);
+        }
+
+        .service-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gold-mid);
+            letter-spacing: 0.04em;
+            margin-bottom: 8px;
+        }
+
+        .service-desc {
+            font-size: 0.83rem;
+            color: var(--shadow);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Stat numbers */
+        .stat-block {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+        }
+
+        .stat {
+            background: #fff;
+            border: 1px solid var(--limestone);
+            border-radius: 12px;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .stat-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-txt {
+            font-size: 0.75rem;
+            color: var(--cement);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 8px;
+        }
+
+        /* Alert / highlight */
+        .alert {
+            border-radius: 12px;
+            padding: 20px 24px;
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+            line-height: 1.65;
+        }
+
+        .alert-gold {
+            background: var(--gold-pale);
+            border: 1px solid var(--gold-light);
+            color: var(--gold-deep);
+        }
+
+        .alert-green {
+            background: var(--sage-pale);
+            border: 1px solid #c8e4a8;
+            color: var(--sage-deep);
+        }
+
+        .alert-red {
+            background: var(--terra-pale);
+            border: 1px solid #e8c0b0;
+            color: var(--terra);
+        }
+
+        .alert strong {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        /* Prompt block */
+        .prompt-box {
+            background: var(--onyx);
+            border: 1px solid var(--limestone);
+            border-radius: 14px;
+            padding: 28px 32px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.82rem;
+            line-height: 1.8;
+            color: #e0ddd8;
+            white-space: pre-wrap;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .prompt-copy-btn {
+            position: absolute;
+            top: 14px; right: 14px;
+            background: var(--gold-pale);
+            border: 1px solid var(--gold-light);
+            color: var(--gold-mid);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .prompt-copy-btn:hover { background: var(--gold-light); }
+
+        .prompt-line-gold  { color: var(--gold-mid); }
+        .prompt-line-green { color: #6ab04c; }
+        .prompt-line-dim   { color: #6e7681; }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+            margin: 48px 0;
+        }
+
+        /* Next steps */
+        .step {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 22px 26px;
+            background: #fff;
+            border: 1px solid var(--parchment);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: border-color 0.25s, box-shadow 0.25s;
+        }
+
+        .step:hover {
+            border-color: var(--gold-light);
+            box-shadow: 0 4px 16px rgba(200,150,42,0.08);
+        }
+
+        .step-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--limestone);
+            line-height: 1;
+            flex-shrink: 0;
+            width: 36px;
+        }
+
+        .step-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--onyx);
+            margin-bottom: 4px;
+        }
+
+        .step-content p {
+            font-size: 0.83rem;
+            color: var(--shadow);
+            font-weight: 300;
+        }
+
+        /* Social links */
+        .social-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border: 1px solid var(--limestone);
+            border-radius: 100px;
+            font-size: 0.82rem;
+            color: var(--shadow);
+            text-decoration: none;
+            background: #fff;
+            transition: all 0.2s;
+        }
+
+        .social-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-mid);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--ivory); }
+        ::-webkit-scrollbar-thumb { background: var(--gold-light); border-radius: 10px; }
+
+        /* Animations */
+        .section { animation: fadeUp 0.5s ease-out both; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .section:nth-child(1)  { animation-delay: 0.05s; }
+        .section:nth-child(2)  { animation-delay: 0.10s; }
+        .section:nth-child(3)  { animation-delay: 0.15s; }
+        .section:nth-child(4)  { animation-delay: 0.20s; }
+        .section:nth-child(5)  { animation-delay: 0.25s; }
+        .section:nth-child(6)  { animation-delay: 0.30s; }
+        .section:nth-child(7)  { animation-delay: 0.35s; }
+        .section:nth-child(8)  { animation-delay: 0.40s; }
+        .section:nth-child(9)  { animation-delay: 0.45s; }
+        .section:nth-child(10) { animation-delay: 0.50s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .wrap { padding: 40px 20px 80px; }
+            .hero { padding: 60px 24px 52px; }
+            .hero-meta { gap: 20px; }
+            .grid-3 { grid-template-columns: 1fr; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .nav { padding: 0 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-tag">Brief Ejecutivo · Proyecto Web</div>
+    <h1>Grupo<br><span>Chelonia</span></h1>
+    <p class="hero-sub">Reformas Integrales · Costa Blanca · Alicante</p>
+    <div class="hero-meta">
+        <div class="meta-item">
+            <div class="meta-val">+20</div>
+            <div class="meta-lab">Años experiencia</div>
+        </div>
+        <div class="meta-item">
+            <div class="meta-val">30+</div>
+            <div class="meta-lab">Fotos disponibles</div>
+        </div>
+        <div class="meta-item">
+            <div class="meta-val">8</div>
+            <div class="meta-lab">Servicios</div>
+        </div>
+        <div class="meta-item">
+            <div class="meta-val">⚡ Urgente</div>
+            <div class="meta-lab">Plazo: 1–2 semanas</div>
+        </div>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+    <div class="nav-inner">
+        <button class="nav-btn" onclick="scrollTo('empresa')">Empresa</button>
+        <button class="nav-btn" onclick="scrollTo('servicios')">Servicios</button>
+        <button class="nav-btn" onclick="scrollTo('cliente')">Cliente</button>
+        <button class="nav-btn" onclick="scrollTo('visual')">Material</button>
+        <button class="nav-btn" onclick="scrollTo('testimonios')">Testimonios</button>
+        <button class="nav-btn" onclick="scrollTo('objetivos')">Objetivos</button>
+        <button class="nav-btn" onclick="scrollTo('alertas')">Alertas</button>
+        <button class="nav-btn" onclick="scrollTo('prompt')">Prompt 10web</button>
+        <button class="nav-btn" onclick="scrollTo('pasos')">Próximos pasos</button>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<div class="wrap">
+
+    <!-- ══ 01 EMPRESA ══ -->
+    <section class="section" id="empresa">
+        <div class="section-header">
+            <span class="section-num">01</span>
+            <h2 class="section-title">La Empresa</h2>
+        </div>
+
+        <div class="slogan-box" style="margin-bottom:20px;">
+            <div class="slogan-text">"Diseñamos y Construimos Hogares"</div>
+            <div class="slogan-note">Eslogan principal — portada de la web</div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:16px;">
+            <div class="card">
+                <div class="card-label">Razón Social</div>
+                <div class="card-value"><strong>Grupo Chelonia</strong></div>
+            </div>
+            <div class="card">
+                <div class="card-label">Fundación</div>
+                <div class="card-value"><strong>2015</strong> (Experiencia real: +20 años)</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Equipo</div>
+                <div class="card-value">1–5 personas</div>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+            <div class="card">
+                <div class="card-label">Contacto Principal</div>
+                <div class="card-value">
+                    <strong>Jose Maria Ramirez Cedeño</strong><br>
+                    Gerente<br>
+                    📧 <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="274055525748444f424b48494e4667404a464e4b0944484a">[email&#160;protected]</a><br>
+                    📞 +34 604 418 185<br>
+                    📍 Calle Curry 4 BJ16
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-label">Valores</div>
+                <div class="card-value">
+                    <div class="tags">
+                        <span class="tag tag-gold">Puntualidad</span>
+                        <span class="tag tag-gold">Compromiso</span>
+                        <span class="tag tag-gold">Dedicación</span>
+                        <span class="tag tag-gold">Profesionalidad</span>
+                        <span class="tag tag-gold">Atención al cliente</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Descripción de la empresa</div>
+            <div class="card-value">Somos una empresa con más de 20 años de experiencia en Proyectos de Diseño Interior, Arquitectura, Construcción y Reformas Integrales. Especializados en diseñar proyectos desde cero y en reformar viviendas con acabados modernos y de calidad.</div>
+        </div>
+    </section>
+
+    <!-- ══ 02 DIFERENCIACIÓN ══ -->
+    <section class="section">
+        <div class="section-header">
+            <span class="section-num">02</span>
+            <h2 class="section-title">Propuesta de Valor Única</h2>
+        </div>
+
+        <div class="grid-2">
+            <div class="card" style="border-color: rgba(201,152,42,0.25);">
+                <div class="card-label">✔ Atención personalizada</div>
+                <div class="card-value">Escuchamos cada idea y necesidad para crear soluciones a medida, adaptadas al estilo, presupuesto y plazos del cliente.</div>
+            </div>
+            <div class="card" style="border-color: rgba(201,152,42,0.25);">
+                <div class="card-label">✔ Gestión integral del proyecto</div>
+                <div class="card-value">Se encargan de todo el proceso — desde diseño y planificación hasta ejecución final. El cliente no se preocupa por nada.</div>
+            </div>
+            <div class="card" style="border-color: rgba(201,152,42,0.25);">
+                <div class="card-label">✔ Diseño funcional y estético</div>
+                <div class="card-value">Combinan creatividad, técnica y experiencia para lograr espacios que se ven bien Y funcionan mejor.</div>
+            </div>
+            <div class="card" style="border-color: rgba(201,152,42,0.25);">
+                <div class="card-label">✔ Calidad en materiales</div>
+                <div class="card-value">Trabajan con proveedores de confianza y cuidan cada detalle para garantizar resultados duraderos y de alto nivel.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ 03 SERVICIOS ══ -->
+    <section class="section" id="servicios">
+        <div class="section-header">
+            <span class="section-num">03</span>
+            <h2 class="section-title">Servicios</h2>
+        </div>
+
+        <div class="grid-2">
+            <div class="service-item">
+                <div class="service-name">🏗 Reformas Integrales</div>
+                <div class="service-desc">Gestión de renovación total de viviendas y locales, coordinando cada fase del proceso para crear espacios modernos, eficientes y adaptados.</div>
+            </div>
+            <div class="service-item">
+                <div class="service-name">🛁 Baños Modernos</div>
+                <div class="service-desc">Diseño y renovación de baños actuales, elegantes y funcionales con materiales de calidad, optimización del espacio y acabados contemporáneos.</div>
+            </div>
+            <div class="service-item">
+                <div class="service-name">🍽 Cocinas de Diseño</div>
+                <div class="service-desc">Cocinas personalizadas que combinan estética y practicidad, con distribuciones inteligentes, mobiliario a medida y detalles para el día a día.</div>
+            </div>
+            <div class="service-item">
+                <div class="service-name">🌿 Terrazas y Exteriores</div>
+                <div class="service-desc">Diseño y renovación de espacios exteriores combinando estética, confort y materiales resistentes a la intemperie.</div>
+            </div>
+            <div class="service-item">
+                <div class="service-name">🏡 Rehabilitación de Villas</div>
+                <div class="service-desc">Recuperación y modernización de villas con soluciones técnicas y estéticas que respetan su esencia, mejorando funcionalidad y valor.</div>
+            </div>
+            <div class="service-item">
+                <div class="service-name">🪵 Instalación de Suelos</div>
+                <div class="service-desc">Todo tipo de pavimentos con acabados precisos y duraderos, adaptados al estilo del espacio y al uso diario.</div>
+            </div>
+            <div class="service-item">
+                <div class="service-name">🎨 Pintura y Acabados</div>
+                <div class="service-desc">Pinturas y revestimientos de alta calidad que aportan personalidad, protección y acabado impecable a cada estancia.</div>
+            </div>
+            <div class="service-item" style="border-color: rgba(201,152,42,0.3);">
+                <div class="service-name">📐 Diseño Interior y Arquitectura ⭐</div>
+                <div class="service-desc">Proyectos personalizados que integran diseño, distribución y funcionalidad, creando espacios equilibrados, modernos y pensados para cada estilo de vida.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ 04 CLIENTE OBJETIVO ══ -->
+    <section class="section" id="cliente">
+        <div class="section-header">
+            <span class="section-num">04</span>
+            <h2 class="section-title">Público Objetivo</h2>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+            <div class="card">
+                <div class="card-label">Tipos de cliente</div>
+                <div class="card-value">
+                    <div class="tags">
+                        <span class="tag tag-green">Propietarios</span>
+                        <span class="tag tag-green">Inversores</span>
+                        <span class="tag tag-green">Segunda residencia / Extranjeros</span>
+                        <span class="tag tag-green">Empresas</span>
+                        <span class="tag tag-green">Lujo / Alto standing</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-label">Zona de actuación</div>
+                <div class="card-value" style="font-size:0.85rem;">
+                    Orihuela Costa · Torrevieja · La Mata · Guardamar · Pilar de la Horadada · San Pedro del Pinatar · San Javier
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-gold">
+            <strong>💡 Nota estratégica</strong>
+            Chelonia trabaja con clientes de segunda residencia y extranjeros — la web en inglés es una oportunidad clave de diferenciación en la Costa Blanca. No lo tienen marcado como prioritario, pero sería un "quick win" de negocio.
+        </div>
+    </section>
+
+    <!-- ══ 05 MATERIAL VISUAL ══ -->
+    <section class="section" id="visual">
+        <div class="section-header">
+            <span class="section-num">05</span>
+            <h2 class="section-title">Material Visual</h2>
+        </div>
+
+        <div class="stat-block" style="margin-bottom:20px;">
+            <div class="stat">
+                <div class="stat-num">30+</div>
+                <div class="stat-txt">Fotos disponibles</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">✓</div>
+                <div class="stat-txt">Buena calidad (propias)</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">PNG</div>
+                <div class="stat-txt">Logo en imagen</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">—</div>
+                <div class="stat-txt">Sin fotos profesionales</div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-label">Paleta de colores corporativos</div>
+                <div class="card-value" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:4px;">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div style="width:32px;height:32px;border-radius:50%;background:#c9a227;border:1px solid rgba(255,255,255,0.15);"></div>
+                        <span>Dorado</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div style="width:32px;height:32px;border-radius:50%;background:#1c1917;border:1px solid rgba(255,255,255,0.15);"></div>
+                        <span>Negro sutil</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div style="width:32px;height:32px;border-radius:50%;background:#f9f9f9;border:1px solid rgba(255,255,255,0.15);"></div>
+                        <span>Blanco</span>
+                    </div>
+                </div>
+                <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;">✅ Paleta coherente con estilo minimalista lujo — perfecta para 10web.</p>
+            </div>
+            <div class="card">
+                <div class="card-label">Logo</div>
+                <div class="card-value">Formato imagen (.jpg/.png)<br><br>
+                    <span style="color:var(--gold);font-size:0.82rem;">⚠ Recomendación: solicitar versión en fondo blanco y fondo negro/transparente para distintos usos en la web.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-red" style="margin-top:16px;">
+            <strong>⚠ Sin fotos profesionales ni "antes/después"</strong>
+            Las 30+ fotos son propias de buena calidad. Para el nivel premium deseado (estilo Kool Renovations), lo ideal sería una sesión fotográfica. Si no es posible, seleccionar las mejores, editarlas con luz/contraste uniforme y usar un filtro de color coherente. Esto marcará la diferencia.
+        </div>
+    </section>
+
+    <!-- ══ 06 TESTIMONIOS ══ -->
+    <section class="section" id="testimonios">
+        <div class="section-header">
+            <span class="section-num">06</span>
+            <h2 class="section-title">Testimonios y Casos de Éxito</h2>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:24px;">
+            <div class="quote-card">
+                <div class="quote-text">"Desde el primer momento nos transmitieron confianza y profesionalidad. Se encargaron de todo el proceso y el resultado superó nuestras expectativas. Nuestra casa es ahora más funcional, luminosa y moderna."</div>
+                <div class="quote-author">⭐⭐⭐⭐⭐ &nbsp;·&nbsp; María G. — Reforma integral de vivienda</div>
+            </div>
+            <div class="quote-card">
+                <div class="quote-text">"Buscábamos una empresa que cuidara los detalles y cumpliera los plazos, y acertamos totalmente. Nos asesoraron en cada decisión y el acabado final es impecable. La cocina y el baño parecen de revista."</div>
+                <div class="quote-author">⭐⭐⭐⭐⭐ &nbsp;·&nbsp; Carlos y Laura M. — Cocina y baño</div>
+            </div>
+            <div class="quote-card">
+                <div class="quote-text">"Un equipo serio, organizado y muy profesional. Han respetado el estilo original de la vivienda y al mismo tiempo la han modernizado por completo. Resultados espectaculares."</div>
+                <div class="quote-author">⭐⭐⭐⭐⭐ &nbsp;·&nbsp; Antonio R. — Rehabilitación de villa</div>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top:32px;">
+            <span class="section-num">—</span>
+            <h2 class="section-title" style="font-size:1.3rem;">Casos de Éxito</h2>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-label">🏡 Rehabilitación integral de villa</div>
+                <div class="card-value" style="font-size:0.85rem;">
+                    <strong>El reto:</strong> Problemas estructurales, instalaciones obsoletas y distribución poco funcional. Los propietarios querían modernizar sin perder el carácter original.<br><br>
+                    <strong>La solución:</strong> Estudio técnico completo, refuerzo de estructura, renovación total de instalaciones, rediseño de distribución para mejorar luz natural. Elementos arquitectónicos originales restaurados.<br><br>
+                    <strong>Resultado:</strong> Vivienda actualizada, eficiente y con personalidad, confort moderno con esencia original.
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-label">🍽 Cocina de diseño en espacio reducido</div>
+                <div class="card-value" style="font-size:0.85rem;">
+                    <strong>El reto:</strong> Espacio muy limitado con pilares estructurales, poca luz natural y alta necesidad de almacenaje. El cliente quería cocina abierta y práctica sin saturación.<br><br>
+                    <strong>La solución:</strong> Mobiliario totalmente a medida, almacenamiento oculto, materiales claros y superficies reflectantes, iluminación técnica y ambiental.<br><br>
+                    <strong>Resultado:</strong> Cocina elegante, organizada y visualmente amplia, adaptada al uso diario.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ 07 OBJETIVOS ══ -->
+    <section class="section" id="objetivos">
+        <div class="section-header">
+            <span class="section-num">07</span>
+            <h2 class="section-title">Objetivos y CTA</h2>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:16px;">
+            <div class="card">
+                <div class="card-label">Objetivos de la web</div>
+                <div class="card-value">
+                    <div class="tags" style="flex-direction:column; align-items:flex-start; gap:6px;">
+                        <span class="tag tag-green">📥 Conseguir solicitudes de presupuesto</span>
+                        <span class="tag tag-green">🏆 Generar confianza y posicionamiento premium</span>
+                        <span class="tag tag-green">🔍 Aparecer en Google (SEO local)</span>
+                        <span class="tag tag-green">💎 Diferenciarse visualmente</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card" style="border-color:rgba(201,152,42,0.35);">
+                <div class="card-label">CTA Principal ⭐</div>
+                <div class="card-value" style="font-size:1.1rem; font-weight:600; color:var(--gold-mid);">
+                    📲 WhatsApp<br>
+                    <span style="font-size:0.8rem;font-weight:300;color:var(--muted);">Acción principal que debe tomar el visitante</span><br><br>
+                    <span style="font-size:0.85rem;font-weight:400;color:var(--stone);">Funcionalidades deseadas:<br>
+                    ✓ Formulario presupuesto<br>
+                    ✓ Galería de proyectos<br>
+                    ✓ Botón WhatsApp flotante</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-label">Estilo visual elegido</div>
+                <div class="card-value"><strong>Minimalista y lujoso</strong> — mucho blanco, fotos grandes, tipografía elegante. <br><br>Referencia: <a href="https://www.koolrenovations.com" target="_blank" style="color:var(--gold-mid);">koolrenovations.com</a></div>
+            </div>
+            <div class="card">
+                <div class="card-label">Redes sociales</div>
+                <div class="card-value" style="font-size:0.85rem;">
+                    📘 facebook.com/Reformaschelonia<br>
+                    📸 instagram.com/@grupochelonia<br>
+                    🎵 tiktok.com/@grupochelonia<br>
+                    <span style="color:var(--shadow);">LinkedIn: no tiene</span><br>
+                    <span style="color:var(--shadow);">Google My Business: no tienen — <strong style="color:var(--gold-deep);">crear urgente</strong></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══ 08 ALERTAS ══ -->
+    <section class="section" id="alertas">
+        <div class="section-header">
+            <span class="section-num">08</span>
+            <h2 class="section-title">Alertas y Notas del Proyecto</h2>
+        </div>
+
+        <div class="alert alert-red">
+            <strong>⚡ URGENTE — Plazo 1–2 semanas</strong>
+            Han marcado la urgencia máxima. Hay que empezar HOY con el proceso en 10web. No hay margen para demoras en la recopilación de material.
+        </div>
+
+        <div class="alert alert-red">
+            <strong>🌐 Sin dominio ni Google My Business</strong>
+            Hay que registrar el dominio (grupochelonia.es / grupochelonia.com) y crear la ficha de Google My Business de forma urgente. El GMB es fundamental para el SEO local que buscan.
+        </div>
+
+        <div class="alert alert-gold">
+            <strong>📸 Fotos propias, no profesionales</strong>
+            Tienen 30+ fotos propias de buena calidad. Antes de usar en la web: seleccionar las 20 mejores, ajustar brillo/contraste de forma uniforme con Lightroom o similar. Considerar sesión fotográfica para proyectos estrella.
+        </div>
+
+        <div class="alert alert-gold">
+            <strong>🖼 Logo solo en formato imagen</strong>
+            Solo tienen .jpg/.png. Para la web funcionará, pero recomendable pedir versión transparente (PNG) o solicitar recrearlo en SVG. Afecta calidad en fondos oscuros y blancos.
+        </div>
+
+        <div class="alert alert-green">
+            <strong>✅ Textos LISTOS — No necesitan copywriting</strong>
+            Chelonia ha entregado textos de servicios, diferenciación, testimonios y casos de éxito de altísima calidad. Pueden usarse directamente en la web con mínimos ajustes. Gran ventaja.
+        </div>
+
+        <div class="alert alert-green">
+            <strong>✅ Paleta de colores ya definida</strong>
+            Dorados + negros sutiles + blancos = perfecta para minimalista lujo. Coherente con koolrenovations.com y con 10web AI.
+        </div>
+
+        <div class="alert alert-gold">
+            <strong>💡 Oportunidad: Web en inglés</strong>
+            Trabajan con segunda residencia y extranjeros en toda la Costa Blanca. Una versión en inglés (aunque sea básica) les daría ventaja competitiva significativa. Se puede implementar en fase 2.
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══ 09 PROMPT 10WEB ══ -->
+    <section class="section" id="prompt">
+        <div class="section-header">
+            <span class="section-num">09</span>
+            <h2 class="section-title">Prompt para 10web AI Builder</h2>
+        </div>
+
+        <div class="alert alert-gold" style="margin-bottom:16px;">
+            <strong>📋 Copia y pega este prompt EXACTO en el AI Builder de 10web</strong>
+            Está optimizado con todos los datos reales de Chelonia. Genera el 80% de la web lista.
+        </div>
+
+        <div class="prompt-box" id="promptText">
+<button class="prompt-copy-btn" onclick="copyPrompt()">Copiar</button>
+<span class="prompt-line-gold">// PROMPT PARA 10WEB AI BUILDER — GRUPO CHELONIA</span>
+
+Crea un sitio web profesional y minimalista de alto standing para <span class="prompt-line-green">"Grupo Chelonia"</span>, empresa líder en reformas integrales, diseño interior y arquitectura en Orihuela Costa, Alicante (Costa Blanca).
+
+<span class="prompt-line-gold">ESLOGAN PRINCIPAL:</span>
+"Diseñamos y Construimos Hogares"
+
+<span class="prompt-line-gold">DESCRIPCIÓN DE LA EMPRESA:</span>
+Empresa con más de 20 años de experiencia en Diseño Interior, Arquitectura, Construcción y Reformas Integrales. Especializados en diseñar proyectos desde cero y en reformar viviendas con acabados modernos y de calidad.
+
+<span class="prompt-line-gold">ESTILO Y DISEÑO:</span>
+- Minimalista y lujoso, similar a koolrenovations.com
+- Colores: Blanco predominante, acentos en dorado y negro sutil
+- Tipografía: Sans-serif grande, legible (Montserrat o similar)
+- Mucho espacio en blanco entre secciones
+- Fotografías grandes a pantalla completa (hero images)
+- Sin elementos recargados ni colores chillones
+
+<span class="prompt-line-gold">ESTRUCTURA REQUERIDA:</span>
+
+1. HOME — HERO:
+   • Imagen fullscreen con overlay oscuro
+   • Título: "Diseñamos y Construimos Hogares"
+   • Subtítulo: "Reformas integrales con diseño mediterráneo moderno en la Costa Blanca"
+   • CTA primario: botón WhatsApp "Contactar ahora"
+   • CTA secundario: "Ver proyectos"
+
+2. POR QUÉ ELEGIRNOS (3–4 columnas):
+   • +20 años de experiencia
+   • Gestión integral del proyecto
+   • Diseño funcional y estético
+   • Calidad en materiales y acabados
+
+3. SERVICIOS (grid de 8 tarjetas):
+   • Reformas Integrales
+   • Baños Modernos
+   • Cocinas de Diseño
+   • Terrazas y Exteriores
+   • Rehabilitación de Villas
+   • Instalación de Suelos
+   • Pintura y Acabados
+   • Diseño Interior y Arquitectura
+
+4. GALERÍA DE PROYECTOS (grid grande con hover)
+
+5. CASOS DE ÉXITO:
+   • Rehabilitación integral de villa con estructura deteriorada
+   • Cocina de diseño en espacio reducido con máxima funcionalidad
+
+6. TESTIMONIOS (carrusel):
+   • María G. — "Desde el primer momento nos transmitieron confianza..."
+   • Carlos y Laura M. — "El acabado final es impecable. Parecen de revista."
+   • Antonio R. — "Resultados espectaculares. Muy recomendables."
+
+7. ZONA DE ACTUACIÓN:
+   Orihuela Costa · Torrevieja · La Mata · Guardamar · Pilar de la Horadada · San Pedro del Pinatar · San Javier
+
+8. FORMULARIO DE CONTACTO + WHATSAPP FLOTANTE
+
+9. FOOTER:
+   • Teléfono: +34 604 418 185
+   • Email: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="82e5f0f7f2ede1eae7eeedecebe3c2e5efe3ebeeace1edef">[email&#160;protected]</a>
+   • Facebook: facebook.com/Reformaschelonia
+   • Instagram: @grupochelonia
+   • TikTok: @grupochelonia
+
+<span class="prompt-line-gold">SEO PALABRAS CLAVE:</span>
+reforma integral alicante, cocinas de diseño costa blanca, baños modernos orihuela,
+rehabilitación villas torrevieja, diseño interior alicante, construcción premium costa blanca,
+reformas segunda residencia alicante, empresa reformas orihuela costa</div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ══ 10 PRÓXIMOS PASOS ══ -->
+    <section class="section" id="pasos">
+        <div class="section-header">
+            <span class="section-num">10</span>
+            <h2 class="section-title">Próximos Pasos</h2>
+        </div>
+
+        <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+                <h4>🌐 Registrar dominio — HOY</h4>
+                <p>Registrar <strong>grupochelonia.es</strong> (o .com) en namecheap.com o similar. Coste ~10€/año. Apuntarlo a 10web cuando esté listo.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+                <h4>📸 Seleccionar y preparar fotos</h4>
+                <p>De las 30+ fotos disponibles, seleccionar las <strong>20 mejores</strong>: 5 cocinas, 5 baños, 5 villas/exteriores, 5 reformas integrales. Editar brillo y contraste de forma uniforme. Comprimir a máx. 500KB.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+                <h4>🤖 Crear cuenta en 10web y pegar el prompt</h4>
+                <p>Ir a 10web.io → "Create New Website with AI" → copiar el prompt de la sección anterior. La IA generará la estructura base en minutos.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+                <h4>🖼 Subir fotos reales y ajustar textos</h4>
+                <p>Reemplazar todas las imágenes stock por los proyectos reales de Chelonia. Los textos de servicios ya están listos — solo copiar y pegar los del brief.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+                <h4>📍 Crear Google My Business</h4>
+                <p>No tienen ficha — es urgente para el SEO local. Ir a business.google.com, completar con dirección, teléfono, categoría "Empresa de reformas" y subir fotos de proyectos.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">6</div>
+            <div class="step-content">
+                <h4>⚙️ Configurar WhatsApp Business y herramientas</h4>
+                <p>Botón flotante de WhatsApp (+34 604 418 185), Google Analytics, Google Search Console, Pixel de Facebook/Instagram.</p>
+            </div>
+        </div>
+
+        <div class="step">
+            <div class="step-num">7</div>
+            <div class="step-content">
+                <h4>🚀 Lanzamiento y revisión final</h4>
+                <p>Conectar dominio a 10web, revisar en móvil y escritorio, comprobar formularios y WhatsApp, publicar. Notificar a Chelonia con el enlace final.</p>
+            </div>
+        </div>
+
+        <div class="alert alert-green" style="margin-top: 24px;">
+            <strong>🎯 Estimación: 3–5 días de trabajo para web completa</strong>
+            Con los textos ya listos de Chelonia y las 30+ fotos disponibles, el proyecto está en condiciones ideales para ejecutarse en el plazo urgente solicitado. El mayor cuello de botella será la preparación/selección de las fotos.
+        </div>
+    </section>
+
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    function scrollTo(id) {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function copyPrompt() {
+        const box = document.getEleme
+</body>
+</html>
